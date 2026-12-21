@@ -124,6 +124,7 @@ export const HYPERLANE_DOMAIN_ID_OVERRIDES = {
 
 interface PublicNetwork {
   name: string;
+  displayName?: string; // User-facing label where it differs from `name`; consumers fall back to `name`.
   family: ChainFamily;
   nativeToken: string;
   publicRPC: string; // RPC provider of last resort.
@@ -311,6 +312,7 @@ export const PRODUCTION_NETWORKS: { [chainId: number]: PublicNetwork } = {
   },
   [CHAIN_IDs.MAINNET]: {
     name: "Mainnet",
+    displayName: "Ethereum",
     family: NONE,
     nativeToken: "ETH",
     publicRPC: "https://eth.llamarpc.com",
