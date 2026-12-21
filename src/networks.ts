@@ -310,7 +310,7 @@ export const PRODUCTION_NETWORKS: { [chainId: number]: PublicNetwork } = {
     hypDomainId: HYPERLANE_NO_DOMAIN_ID,
   },
   [CHAIN_IDs.MAINNET]: {
-    name: "Mainnet",
+    name: "Ethereum",
     family: NONE,
     nativeToken: "ETH",
     publicRPC: "https://eth.llamarpc.com",
