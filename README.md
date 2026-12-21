@@ -17,12 +17,17 @@ yarn add @across-protocol/constants
 ## Usage
 
 ```typescript
-import { TOKEN_SYMBOLS_MAP } from "@across-protocol/constants";
+import { CHAIN_IDs, PUBLIC_NETWORKS, TOKEN_SYMBOLS_MAP } from "@across-protocol/constants"
+
+// Use the display label in UIs and keep deriving identifiers from name.
+const network = PUBLIC_NETWORKS[CHAIN_IDs.MAINNET]
+console.log(network.displayName ?? network.name) // Ethereum
+console.log(network.name) // Mainnet
 
 // Access token metadata
-const usdc = TOKEN_SYMBOLS_MAP.USDC;
-console.log(usdc.decimals); // 6
-console.log(usdc.addresses[1]); // Ethereum mainnet address
+const usdc = TOKEN_SYMBOLS_MAP.USDC
+console.log(usdc.decimals) // 6
+console.log(usdc.addresses[1]) // Ethereum mainnet address
 ```
 
 ## What's Exported
