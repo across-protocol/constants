@@ -2,10 +2,9 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "module": "commonjs",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "verbatimModuleSyntax": false,
     "outDir": "./dist/cjs",
-    "removeComments": true,
-    "ignoreDeprecations": "6.0"
+    "removeComments": true
   }
 }
