@@ -27,6 +27,16 @@ export const TOKEN_SYMBOLS_MAP = {
     },
     coingeckoId: "arbitrum",
   },
+  AVAX: {
+    name: "AVAX",
+    symbol: "AVAX",
+    decimals: 18,
+    addresses: {
+      [CHAIN_IDs.AVALANCHE]: "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7",
+      [CHAIN_IDs.MAINNET]: "0x85f138bfEE4ef8e540890CFb48F620571d67Eda3",
+    },
+    coingeckoId: "avalanche-2",
+  },
   AZERO: {
     name: "Aleph Zero",
     symbol: "AZERO",
@@ -141,6 +151,7 @@ export const TOKEN_SYMBOLS_MAP = {
       [CHAIN_IDs.POLYGON]: "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619",
       [CHAIN_IDs.POLYGON_AMOY]: "0x52eF3d68BaB452a294342DC3e5f464d7f610f72E",
       [CHAIN_IDs.REDSTONE]: "0x4200000000000000000000000000000000000006",
+      [CHAIN_IDs.ROBINHOOD]: "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
       [CHAIN_IDs.SCROLL]: "0x5300000000000000000000000000000000000004",
       [CHAIN_IDs.SCROLL_SEPOLIA]: "0x5300000000000000000000000000000000000004",
       [CHAIN_IDs.SEPOLIA]: "0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14",
@@ -221,6 +232,7 @@ export const TOKEN_SYMBOLS_MAP = {
     symbol: "LSK",
     decimals: 18,
     addresses: {
+      [CHAIN_IDs.BASE]: "0xac485391EB2d7D88253a7F1eF18C37f4242D1A24",
       [CHAIN_IDs.LISK]: "0xac485391EB2d7D88253a7F1eF18C37f4242D1A24",
       [CHAIN_IDs.MAINNET]: "0x6033F7f88332B8db6ad452B7C6D5bB643990aE3f",
     },
@@ -262,6 +274,7 @@ export const TOKEN_SYMBOLS_MAP = {
     decimals: 18,
     addresses: {
       [CHAIN_IDs.MAINNET]: "0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6",
+      [CHAIN_IDs.POLYGON]: "0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270",
       [CHAIN_IDs.POLYGON_AMOY]: "0x360ad4f9a9A8EFe9A8DCB5f461c4Cc1047E1Dcf9",
       [CHAIN_IDs.SEPOLIA]: "0x3fd0A53F4Bf853985a95F4Eb3F9C9FDE1F8e2b53",
     },
@@ -290,6 +303,16 @@ export const TOKEN_SYMBOLS_MAP = {
       [CHAIN_IDs.TEMPO]: "0x20C0000000000000000000000000000000000000",
     },
     coingeckoId: "pathusd",
+  },
+  PYUSD: {
+    name: "PayPal USD",
+    symbol: "PYUSD",
+    decimals: 6,
+    addresses: {
+      [CHAIN_IDs.ARBITRUM]: "0x46850aD61C2B7d64d08c9C754F45254596696984",
+      [CHAIN_IDs.MAINNET]: "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+    },
+    coingeckoId: "paypal-usd",
   },
   SNX: {
     name: "Synthetix",
@@ -352,6 +375,9 @@ export const TOKEN_SYMBOLS_MAP = {
     addresses: {
       [CHAIN_IDs.ARBITRUM]: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
       [CHAIN_IDs.ARBITRUM_SEPOLIA]: "0x75faf114eafb1BDbe2F0316DF893fd58CE46AA4d",
+      [CHAIN_IDs.ARC]: "0x3600000000000000000000000000000000000000",
+      [CHAIN_IDs.ARC_TESTNET]: "0x3600000000000000000000000000000000000000",
+      [CHAIN_IDs.AVALANCHE]: "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
       [CHAIN_IDs.BASE]: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       [CHAIN_IDs.BASE_SEPOLIA]: "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
       [CHAIN_IDs.HYPEREVM]: "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
@@ -364,6 +390,7 @@ export const TOKEN_SYMBOLS_MAP = {
       [CHAIN_IDs.MONAD_TESTNET]: "0xf817257fed379853cDe0fa4F97AB987181B1E5Ea",
       [CHAIN_IDs.OPTIMISM]: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
       [CHAIN_IDs.OPTIMISM_SEPOLIA]: "0x5fd84259d66Cd46123540766Be93DFE6D43130D7",
+      [CHAIN_IDs.PLASMA]: "0x2d661C89D812261039AF9764eceaAee884f5F67F",
       [CHAIN_IDs.POLYGON]: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
       [CHAIN_IDs.POLYGON_AMOY]: "0x41E94Eb019C0762f9Bfcf9Fb1E58725BfB0e7582",
       [CHAIN_IDs.SCROLL]: "0x06eFdBFf2a14a7c8E15944D1F4A48F9F95F663A4",
@@ -431,7 +458,10 @@ export const TOKEN_SYMBOLS_MAP = {
   "USDC-PERPS": {
     name: "USDC (Perps)",
     symbol: "USDC-PERPS",
-    decimals: 8,
+    // HyperCore's perps ledger accounts in 6, unlike USDC-SPOT's genuine 8.
+    // Perps credits are only representable at 1e-6, so 8 would advertise
+    // precision the ledger cannot hold.
+    decimals: 6,
     addresses: {
       // 0x21 prefix is an internal convention to differentiate perps from spot (0x20).
       [CHAIN_IDs.HYPERCORE]: "0x2100000000000000000000000000000000000000",
@@ -446,6 +476,25 @@ export const TOKEN_SYMBOLS_MAP = {
       [CHAIN_IDs.HYPERCORE]: "0x2000000000000000000000000000000000000000",
     },
     coingeckoId: "usd-coin",
+  },
+  USDG: {
+    name: "Global Dollar",
+    symbol: "USDG",
+    decimals: 6,
+    addresses: {
+      [CHAIN_IDs.ARBITRUM]: "0x004B506865409877C9fA29bfb1ebA929984B9bbC",
+      [CHAIN_IDs.ROBINHOOD]: "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+    },
+    coingeckoId: "global-dollar",
+  },
+  "USDG-MAINNET": {
+    name: "Global Dollar",
+    symbol: "USDG-MAINNET",
+    decimals: 6,
+    addresses: {
+      [CHAIN_IDs.MAINNET]: "0xe343167631d89B6Ffc58B88d6b7fB0228795491D",
+    },
+    coingeckoId: "global-dollar",
   },
   USDH: {
     name: "Hyperliquid USD",
@@ -485,6 +534,7 @@ export const TOKEN_SYMBOLS_MAP = {
     addresses: {
       [CHAIN_IDs.ALEPH_ZERO]: "0xD648529D4803d3467bA8850577BEd4e4b8Ae583C",
       [CHAIN_IDs.ARBITRUM]: "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      [CHAIN_IDs.AVALANCHE]: "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7",
       [CHAIN_IDs.BASE]: "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
       [CHAIN_IDs.BOBA]: "0x5DE1677344D3Cb0D7D465c10b72A8f60699C062d",
       [CHAIN_IDs.HYPEREVM]: "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
@@ -502,6 +552,8 @@ export const TOKEN_SYMBOLS_MAP = {
       [CHAIN_IDs.POLYGON]: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
       [CHAIN_IDs.SCROLL]: "0xf55BEC9cafDbE8730f096Aa55dad6D22d44099Df",
       [CHAIN_IDs.SEPOLIA]: "0x7169D38820dfd117C3FA1f22a697dBA58d90BA06",
+      [CHAIN_IDs.SONEIUM]: "0x3A337a6adA9d885b6Ad95ec48F9b75f197b5AE35",
+      [CHAIN_IDs.TEMPO]: "0x20C00000000000000000000014f22CA97301EB73",
       [CHAIN_IDs.TRON]: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
       [CHAIN_IDs.UNICHAIN]: "0x9151434b16b9763660705744891fA906F660EcC5",
       [CHAIN_IDs.ZK_SYNC]: "0x493257fD37EDB34451f62EDf8D2a0C418852bA4C",
@@ -561,6 +613,16 @@ export const TOKEN_SYMBOLS_MAP = {
     },
     coingeckoId: "aleph-zero",
   },
+  WAVAX: {
+    name: "Wrapped AVAX",
+    symbol: "WAVAX",
+    decimals: 18,
+    addresses: {
+      [CHAIN_IDs.AVALANCHE]: "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7",
+      [CHAIN_IDs.MAINNET]: "0x85f138bfEE4ef8e540890CFb48F620571d67Eda3",
+    },
+    coingeckoId: "wrapped-avax",
+  },
   WBNB: {
     name: "Wrapped BNB",
     symbol: "WBNB",
@@ -578,7 +640,6 @@ export const TOKEN_SYMBOLS_MAP = {
     addresses: {
       [CHAIN_IDs.ARBITRUM]: "0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f",
       [CHAIN_IDs.BLAST]: "0xF7bc58b8D8f97ADC129cfC4c9f45Ce3C0E1D2692",
-      [CHAIN_IDs.BSC]: "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c",
       [CHAIN_IDs.BOBA]: "0xdc0486f8bf31DF57a952bcd3c1d3e166e3d9eC8b",
       [CHAIN_IDs.LINEA]: "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
       [CHAIN_IDs.LISK]: "0x03C7054BCB39f7b2e5B2c7AcB37583e32D70Cfa3",
@@ -595,6 +656,17 @@ export const TOKEN_SYMBOLS_MAP = {
       [CHAIN_IDs.BOB_SEPOLIA]: "0xAdCE1AB74C8e64c155953A8BdE37cBB06Cf7086D",
       [CHAIN_IDs.SEPOLIA]: "0x9D15Db83680572C9a48826d51b733ea3B0957De3",
     },
+    coingeckoId: "wrapped-bitcoin",
+  },
+  "WBTC-BNB": {
+    name: "Wrapped Bitcoin",
+    symbol: "WBTC-BNB",
+    decimals: 18,
+    addresses: {
+      [CHAIN_IDs.BSC]: "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c",
+      [CHAIN_IDs.MAINNET]: "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+    },
+    l1TokenDecimals: 8,
     coingeckoId: "wrapped-bitcoin",
   },
   WETH: {
@@ -622,13 +694,14 @@ export const TOKEN_SYMBOLS_MAP = {
       [CHAIN_IDs.MEGAETH]: "0x4200000000000000000000000000000000000006",
       [CHAIN_IDs.MODE]: "0x4200000000000000000000000000000000000006",
       [CHAIN_IDs.MODE_SEPOLIA]: "0x4200000000000000000000000000000000000006",
+      [CHAIN_IDs.MONAD]: "0xEE8c0E9f1BFFb4Eb878d8f15f368A02a35481242",
       [CHAIN_IDs.OPTIMISM]: "0x4200000000000000000000000000000000000006",
       [CHAIN_IDs.OPTIMISM_SEPOLIA]: "0x4200000000000000000000000000000000000006",
       [CHAIN_IDs.PLASMA]: "0x9895D81bB462A195b4922ED7De0e3ACD007c32CB",
       [CHAIN_IDs.POLYGON]: "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619",
       [CHAIN_IDs.POLYGON_AMOY]: "0x52eF3d68BaB452a294342DC3e5f464d7f610f72E",
-      [CHAIN_IDs.PLASMA]: "0x9895D81bB462A195b4922ED7De0e3ACD007c32CB",
       [CHAIN_IDs.REDSTONE]: "0x4200000000000000000000000000000000000006",
+      [CHAIN_IDs.ROBINHOOD]: "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
       [CHAIN_IDs.SCROLL]: "0x5300000000000000000000000000000000000004",
       [CHAIN_IDs.SCROLL_SEPOLIA]: "0x5300000000000000000000000000000000000004",
       [CHAIN_IDs.SEPOLIA]: "0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14",
@@ -738,17 +811,6 @@ export const TOKEN_SYMBOLS_MAP = {
     },
     coingeckoId: "plasma",
   },
-  XYZ: {
-    name: "XYZ Token",
-    symbol: "XYZ",
-    decimals: 18,
-    addresses: {
-      [CHAIN_IDs.BASE_SEPOLIA]: "0x180D555759e4d1d5Cf70C3BaBbAE4B8F410BDAD9",
-      [CHAIN_IDs.OPTIMISM_SEPOLIA]: "0x180D555759e4d1d5Cf70C3BaBbAE4B8F410BDAD9",
-      [CHAIN_IDs.SEPOLIA]: "0x180D555759e4d1d5Cf70C3BaBbAE4B8F410BDAD9",
-    },
-    coingeckoId: "xyz", // This is a testnet token only.
-  },
 };
 
 // Hard-coded mapping of token symbols that should be treated as having equivalent
@@ -756,6 +818,7 @@ export const TOKEN_SYMBOLS_MAP = {
 export const TOKEN_EQUIVALENCE_REMAPPING: { [symbol: string]: string } = {
   [TOKEN_SYMBOLS_MAP.pathUSD.symbol]: TOKEN_SYMBOLS_MAP.USDC.symbol,
   [TOKEN_SYMBOLS_MAP.USDH.symbol]: TOKEN_SYMBOLS_MAP.USDC.symbol,
+  [TOKEN_SYMBOLS_MAP.USDG.symbol]: TOKEN_SYMBOLS_MAP.USDC.symbol,
   [TOKEN_SYMBOLS_MAP["USDC.e"].symbol]: TOKEN_SYMBOLS_MAP.USDC.symbol,
   [TOKEN_SYMBOLS_MAP.USDbC.symbol]: TOKEN_SYMBOLS_MAP.USDC.symbol,
   [TOKEN_SYMBOLS_MAP.USDzC.symbol]: TOKEN_SYMBOLS_MAP.USDC.symbol,
@@ -765,6 +828,7 @@ export const TOKEN_EQUIVALENCE_REMAPPING: { [symbol: string]: string } = {
   [TOKEN_SYMBOLS_MAP["USDC-SPOT"].symbol]: TOKEN_SYMBOLS_MAP.USDC.symbol,
   [TOKEN_SYMBOLS_MAP["USDT-BNB"].symbol]: TOKEN_SYMBOLS_MAP.USDT.symbol,
   [TOKEN_SYMBOLS_MAP["USDT-SPOT"].symbol]: TOKEN_SYMBOLS_MAP.USDT.symbol,
+  [TOKEN_SYMBOLS_MAP["WBTC-BNB"].symbol]: TOKEN_SYMBOLS_MAP.WBTC.symbol,
   LGHO: TOKEN_SYMBOLS_MAP.WGHO.symbol, // LGHO is the symbol for WGHO on L1.
   // The TOKEN_SYMBOLS_MAP structure assumes that each L2 token address is unique but several mappings
   // can share the same L1 token mapping. Therefore this structure lends itself to querying symbols/decimals/name
@@ -775,4 +839,5 @@ export const TOKEN_EQUIVALENCE_REMAPPING: { [symbol: string]: string } = {
   BNB: TOKEN_SYMBOLS_MAP.WBNB.symbol,
   HYPE: TOKEN_SYMBOLS_MAP.WHYPE.symbol,
   XPL: TOKEN_SYMBOLS_MAP.WXPL.symbol,
+  AVAX: TOKEN_SYMBOLS_MAP.WAVAX.symbol,
 };

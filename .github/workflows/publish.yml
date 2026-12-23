@@ -21,13 +21,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      # Setup Node.js version first
-      - uses: actions/setup-node@v3
+      # Setup Node.js version first. Not v7: it drops the dummy NODE_AUTH_TOKEN, untried with the yarn 1 install below.
+      - uses: actions/setup-node@v6
         with:
           node-version: "22.18.0"
-          always-auth: true
           registry-url: "https://registry.npmjs.org"
 
       # Note we set an `id` called `release`. We'll use that later...
@@ -42,7 +41,7 @@ jobs:
         run: yarn build
 
       - name: Update npm
-        run: npm install -g npm@latest
+        run: npm install -g npm@11
 
       - name: Log Node & npm versions (after update)
         # Make sure we hit 11.5.1 version requirement for Trusted Publishing
