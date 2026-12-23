@@ -41,7 +41,7 @@ constants/
 │   └── types/                        # TypeScript declarations
 ├── package.json                      # @across-protocol/constants, Yarn
 ├── tsconfig.json                     # TypeScript config (strict, ES5 target)
-├── .eslintrc.cjs                     # ESLint config
+├── eslint.config.js                  # ESLint config
 ├── .prettierrc                       # Prettier (120 printWidth)
 └── .github/workflows/publish.yml     # NPM publish on GitHub release
 ```
