@@ -59,6 +59,7 @@ export const MAINNET_CHAIN_IDs = {
   TRON: 728126428,
   UNICHAIN: 130,
   WORLD_CHAIN: 480,
+  X_LAYER: 196,
   ZK_SYNC: 324,
   ZORA: 7777777,
   SOLANA: 34268394551451,
@@ -99,6 +100,7 @@ export const PRODUCTION_OFT_EIDs = {
   TRON: 30420,
   UNICHAIN: 30320,
   WORLD_CHAIN: 30319,
+  X_LAYER: 30274,
   SOLANA: 30168,
 };
 
@@ -468,6 +470,16 @@ export const PRODUCTION_NETWORKS: { [chainId: number]: PublicNetwork } = {
     cctpDomain: 14,
     oftEid: PRODUCTION_OFT_EIDs.WORLD_CHAIN,
     hypDomainId: MAINNET_CHAIN_IDs.WORLD_CHAIN,
+  },
+  [CHAIN_IDs.X_LAYER]: {
+    name: "X Layer",
+    family: OP_STACK,
+    nativeToken: "OKB",
+    publicRPC: "https://xlayerrpc.okx.com",
+    blockExplorer: "https://www.oklink.com/xlayer",
+    cctpDomain: 37,
+    oftEid: PRODUCTION_OFT_EIDs.X_LAYER,
+    hypDomainId: MAINNET_CHAIN_IDs.X_LAYER,
   },
   [CHAIN_IDs.ZK_SYNC]: {
     name: "zkSync",

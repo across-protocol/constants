@@ -259,6 +259,15 @@ export const TOKEN_SYMBOLS_MAP = {
     },
     coingeckoId: "monad",
   },
+  OKB: {
+    name: "OKB",
+    symbol: "OKB",
+    decimals: 18,
+    addresses: {
+      [CHAIN_IDs.X_LAYER]: "0xe538905cf8410324e03A5A23C1c177a474D59b2b",
+    },
+    coingeckoId: "okb",
+  },
   OP: {
     name: "Optimism",
     symbol: "OP",
@@ -398,6 +407,7 @@ export const TOKEN_SYMBOLS_MAP = {
       [CHAIN_IDs.UNICHAIN]: "0x078D782b760474a361dDA0AF3839290b0EF57AD6",
       [CHAIN_IDs.UNICHAIN_SEPOLIA]: "0x31d0220469e10c4E71834a79b1f276d740d3768F",
       [CHAIN_IDs.WORLD_CHAIN]: "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1",
+      [CHAIN_IDs.X_LAYER]: "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
       [CHAIN_IDs.SOLANA]: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       [CHAIN_IDs.SOLANA_DEVNET]: "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
     },
@@ -769,6 +779,15 @@ export const TOKEN_SYMBOLS_MAP = {
     },
     coingeckoId: "monad", // Change this after coingecko adds WMON
   },
+  WOKB: {
+    name: "Wrapped OKB",
+    symbol: "WOKB",
+    decimals: 18,
+    addresses: {
+      [CHAIN_IDs.X_LAYER]: "0xe538905cf8410324e03A5A23C1c177a474D59b2b",
+    },
+    coingeckoId: "okb",
+  },
   WPOL: {
     name: "Wrapped Polygon Ecosystem Token",
     symbol: "WPOL",
@@ -838,6 +857,7 @@ export const TOKEN_EQUIVALENCE_REMAPPING: { [symbol: string]: string } = {
   ETH: TOKEN_SYMBOLS_MAP.WETH.symbol,
   BNB: TOKEN_SYMBOLS_MAP.WBNB.symbol,
   HYPE: TOKEN_SYMBOLS_MAP.WHYPE.symbol,
+  OKB: TOKEN_SYMBOLS_MAP.WOKB.symbol,
   XPL: TOKEN_SYMBOLS_MAP.WXPL.symbol,
   AVAX: TOKEN_SYMBOLS_MAP.WAVAX.symbol,
 };
