@@ -473,7 +473,7 @@ export const PRODUCTION_NETWORKS: { [chainId: number]: PublicNetwork } = {
   },
   [CHAIN_IDs.X_LAYER]: {
     name: "X Layer",
-    family: OP_STACK,
+    family: NONE, // OP Stack, but bridged through the AggLayer.
     nativeToken: "OKB",
     publicRPC: "https://xlayerrpc.okx.com",
     blockExplorer: "https://www.oklink.com/xlayer",
